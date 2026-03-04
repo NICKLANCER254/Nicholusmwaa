@@ -1,0 +1,8 @@
+[build]
+  base = "."
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/api/booking/index.html"
+  status = 200

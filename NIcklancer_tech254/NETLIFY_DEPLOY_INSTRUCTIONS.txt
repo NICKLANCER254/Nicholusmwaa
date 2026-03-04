@@ -1,0 +1,89 @@
+========================================
+NETLIFY DEPLOYMENT - GET YOUR LINK NOW!
+========================================
+
+YOUR FILES ARE 100% READY FOR NETLIFY!
+
+FASTEST METHOD - DRAG & DROP (2 MINUTES)
+=========================================
+
+Step 1: Go to Netlify Drop
+---------------------------
+Open your browser and go to:
+https://app.netlify.com/drop
+
+Step 2: Drag Your Folder
+-------------------------
+1. Open File Explorer
+2. Go to this folder: C:\Users\mayla\Downloads\Xampp\htdocs\NIcklancer_tech254
+3. Select ALL files and folders in this directory
+4. Drag them directly to the Netlify Drop page
+   (OR zip the folder and drag the ZIP file)
+
+Step 3: Get Your Link!
+----------------------
+Netlify will automatically:
+- Upload your files
+- Deploy your site
+- Give you a live link like: https://amazing-name-123456.netlify.app
+
+DONE! Your site is live in under 60 seconds!
+
+
+ALTERNATIVE METHOD - NETLIFY CLI
+=================================
+
+If you have Node.js installed:
+
+Step 1: Install Netlify CLI
+----------------------------
+npm install -g netlify-cli
+
+Step 2: Deploy
+--------------
+netlify deploy --prod
+
+Follow the prompts and get your link!
+
+
+WHAT'S CONFIGURED:
+==================
+✅ netlify.toml - Redirects all routes to your main app
+✅ _redirects - Backup redirect configuration
+✅ Your main app at api/booking/index.html is UNCHANGED
+✅ No build process needed
+
+
+YOUR FILE STRUCTURE:
+====================
+NIcklancer_tech254/
+├── api/
+│   └── booking/
+│       └── index.html  ← YOUR MAIN APP (UNCHANGED)
+├── index.html
+├── netlify.toml        ← Netlify configuration
+├── _redirects          ← Netlify redirects
+└── package.json
+
+
+TROUBLESHOOTING:
+================
+If you see "Page Not Found":
+1. Make sure you dragged ALL files including the api folder
+2. Check that netlify.toml is included
+3. Redeploy by dragging again
+
+
+YOUR LINK WILL BE:
+==================
+https://[random-name].netlify.app
+
+You can customize the name in Netlify settings after deployment.
+
+
+NEED HELP?
+==========
+The drag & drop method at https://app.netlify.com/drop
+is the EASIEST way - no account needed initially!
+
+Just drag your folder and get instant deployment!

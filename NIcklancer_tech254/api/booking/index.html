@@ -1,0 +1,4004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicklancer | Professional Developer & Tech Expert</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #27ae60;
+            --accent: #25D366;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --icon-blue: #3498db;
+            --government-blue: #2c3e50;
+            --kra-red: #c0392b;
+            --helb-green: #27ae60;
+            --kuccps-purple: #8e44ad;
+            --nhif-blue: #2980b9;
+            --nssf-orange: #d35400;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #f9f9f9;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-3d {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-main-3d {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .logo-cube {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(-15deg);
+            transition: transform 1s ease;
+            animation: rotateCube 20s infinite linear;
+        }
+
+        .logo-cube:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes rotateCube {
+            0% { transform: rotateX(-15deg) rotateY(0deg); }
+            100% { transform: rotateX(-15deg) rotateY(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: white;
+            backface-visibility: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cube-front {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            transform: translateZ(25px);
+        }
+
+        .cube-back {
+            background: linear-gradient(135deg, #229954, #1e8449);
+            transform: rotateY(180deg) translateZ(25px);
+        }
+
+        .cube-right {
+            background: linear-gradient(135deg, #1e8449, #196f3d);
+            transform: rotateY(90deg) translateZ(25px);
+        }
+
+        .cube-left {
+            background: linear-gradient(135deg, #196f3d, #145a32);
+            transform: rotateY(-90deg) translateZ(25px);
+        }
+
+        .cube-top {
+            background: linear-gradient(135deg, #229954, #1e8449);
+            transform: rotateX(90deg) translateZ(25px);
+        }
+
+        .cube-bottom {
+            background: linear-gradient(135deg, #145a32, #0e3d1e);
+            transform: rotateX(-90deg) translateZ(25px);
+        }
+
+        .logo-text-3d {
+            position: relative;
+            perspective: 500px;
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            position: relative;
+            text-transform: uppercase;
+            transform-style: preserve-3d;
+            display: inline-block;
+            animation: floatText 5s ease-in-out infinite;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0) rotateX(5deg); }
+            50% { transform: translateY(-5px) rotateX(5deg); }
+        }
+
+        .logo-text span {
+            display: inline-block;
+            position: relative;
+            color: #27ae60;
+            text-shadow: 
+                2px 2px 0 #1e8449,
+                4px 4px 0 rgba(0, 0, 0, 0.1),
+                0 0 20px rgba(39, 174, 96, 0.3),
+                0 0 40px rgba(39, 174, 96, 0.2);
+            transform: rotateX(5deg);
+            transition: all 0.3s ease;
+        }
+
+        .logo-text span:hover {
+            color: #229954;
+            text-shadow: 
+                3px 3px 0 #196f3d,
+                6px 6px 0 rgba(0, 0, 0, 0.15),
+                0 0 30px rgba(39, 174, 96, 0.4),
+                0 0 60px rgba(39, 174, 96, 0.3);
+            transform: rotateX(5deg) translateY(-3px);
+        }
+
+        .text-3d-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: rgba(39, 174, 96, 0.3);
+            z-index: -1;
+            transform: translateZ(-10px);
+        }
+
+        .text-3d-layer:nth-child(1) {
+            transform: translateZ(-5px);
+            color: rgba(30, 132, 73, 0.4);
+        }
+
+        .text-3d-layer:nth-child(2) {
+            transform: translateZ(-10px);
+            color: rgba(20, 90, 50, 0.3);
+        }
+
+        .text-3d-layer:nth-child(3) {
+            transform: translateZ(-15px);
+            color: rgba(14, 61, 30, 0.2);
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--gray);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            text-align: center;
+            opacity: 0.8;
+            position: relative;
+            transform: translateZ(10px);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        /* ===== USER MENU & LOGIN ===== */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.3);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-login {
+            padding: 8px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 4px 10px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 3px;
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* ===== LOGIN MODAL ===== */
+        .login-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2002;
+        }
+
+        .login-modal {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .login-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .login-modal-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* ===== SERVICE & COURSE CARD ENHANCEMENTS ===== */
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--icon-blue);
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: perspective(500px) rotateY(15deg) scale(1.1);
+        }
+
+        .course-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--icon-blue);
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover .course-icon {
+            transform: perspective(500px) rotateY(15deg) scale(1.1);
+        }
+
+        /* ===== COURSE ENROLLMENT MODAL ===== */
+        .course-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2001;
+        }
+
+        .course-modal {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .course-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .course-modal-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .course-modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .course-modal-duration {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background-color: #229954;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-enroll {
+            background: linear-gradient(135deg, var(--secondary), var(--success));
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+
+        .btn-enroll:hover {
+            background: linear-gradient(135deg, #229954, #1e8449);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Government Service Specific Buttons */
+        .btn-kra {
+            background-color: var(--kra-red);
+        }
+
+        .btn-kra:hover {
+            background-color: #a93226;
+        }
+
+        .btn-helb {
+            background-color: var(--helb-green);
+        }
+
+        .btn-helb:hover {
+            background-color: #229954;
+        }
+
+        .btn-kuccps {
+            background-color: var(--kuccps-purple);
+        }
+
+        .btn-kuccps:hover {
+            background-color: #7d3c98;
+        }
+
+        .btn-government {
+            background-color: var(--government-blue);
+        }
+
+        .btn-government:hover {
+            background-color: #1a252f;
+        }
+
+        .btn-nhif {
+            background-color: var(--nhif-blue);
+        }
+
+        .btn-nhif:hover {
+            background-color: #21618c;
+        }
+
+        .btn-nssf {
+            background-color: var(--nssf-orange);
+        }
+
+        .btn-nssf:hover {
+            background-color: #ba4a00;
+        }
+
+        /* ===== HOME PAGE ===== */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9));
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 80px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .stat-card p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* ===== COURSES PAGE ===== */
+        .courses-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .course-body {
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .course-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .course-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+
+        .course-features {
+            margin: 20px 0;
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        .course-features li {
+            margin-bottom: 8px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-duration {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .duration-badge {
+            background: var(--light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ===== PROFILE SECTION ===== */
+        .profile-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .profile-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .main-profile-img {
+            width: 100%;
+            max-width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 5px solid white;
+            outline: 2px solid var(--secondary);
+        }
+
+        .profile-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-thumb {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .gallery-thumb:hover,
+        .gallery-thumb.active {
+            border-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            padding: 20px 0;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-title {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .profile-bio {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(39, 174, 96, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--icon-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-item:hover .detail-icon {
+            transform: scale(1.1);
+        }
+
+        .detail-content h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .detail-content p {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--icon-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        /* ===== SERVICES ===== */
+        .services-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-header {
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .service-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .service-body {
+            padding: 25px 20px;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .service-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+
+        /* Government Service Card Styles */
+        .service-card.government-service {
+            border-top: 5px solid var(--government-blue);
+        }
+
+        .service-card.government-service .service-header {
+            background: linear-gradient(135deg, var(--government-blue), #34495e);
+        }
+
+        .service-card.kuccps-service {
+            border-top: 5px solid var(--kuccps-purple);
+        }
+
+        .service-card.kuccps-service .service-header {
+            background: linear-gradient(135deg, var(--kuccps-purple), #9b59b6);
+        }
+
+        .service-card.kra-service {
+            border-top: 5px solid var(--kra-red);
+        }
+
+        .service-card.kra-service .service-header {
+            background: linear-gradient(135deg, var(--kra-red), #e74c3c);
+        }
+
+        .service-card.helb-service {
+            border-top: 5px solid var(--helb-green);
+        }
+
+        .service-card.helb-service .service-header {
+            background: linear-gradient(135deg, var(--helb-green), #229954);
+        }
+
+        .service-card.nhif-service {
+            border-top: 5px solid var(--nhif-blue);
+        }
+
+        .service-card.nhif-service .service-header {
+            background: linear-gradient(135deg, var(--nhif-blue), #3498db);
+        }
+
+        .service-card.nssf-service {
+            border-top: 5px solid var(--nssf-orange);
+        }
+
+        .service-card.nssf-service .service-header {
+            background: linear-gradient(135deg, var(--nssf-orange), #e67e22);
+        }
+
+        /* ===== TECHNOLOGIES SECTION ===== */
+        .technologies-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .technologies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .tech-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 3px solid var(--secondary);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            color: var(--icon-blue);
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-card:hover .tech-icon {
+            transform: rotateY(15deg);
+        }
+
+        .tech-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* ===== BOOKING MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            border-top: 5px solid var(--secondary);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard {
+            padding: 100px 0;
+            min-height: 80vh;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--secondary);
+            border-bottom-color: var(--secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .bookings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .booking-card:hover {
+            transform: translateX(5px);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .booking-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .booking-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .status-in-progress {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--secondary);
+        }
+
+        .status-completed {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .payment-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light);
+        }
+
+        .payment-item {
+            text-align: center;
+        }
+
+        .payment-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .payment-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .payment-value.paid {
+            color: var(--success);
+        }
+
+        .payment-value.due {
+            color: var(--warning);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--success));
+            transition: width 1s ease;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            padding: 100px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--icon-blue);
+            font-size: 1.2rem;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .contact-details p {
+            color: var(--gray);
+        }
+
+        /* ===== ENROLLMENT FORM ENHANCEMENTS ===== */
+        .enrollment-form-icon {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        /* ===== FORM ICONS ===== */
+        .form-icon {
+            color: var(--icon-blue);
+            margin-right: 8px;
+        }
+
+        /* ===== FORMS ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Shake animation for form errors */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* Notification animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            nav ul.show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .technologies-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .main-profile-img {
+                height: 300px;
+            }
+
+            .logo-3d {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
+            }
+
+            .logo-cube {
+                width: 40px;
+                height: 40px;
+            }
+
+            .cube-face {
+                font-size: 1.4rem;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .btn-login, .btn-logout {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .user-menu {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-3d">
+                <div class="logo-main-3d">
+                    <div class="logo-cube">
+                        <div class="cube-face cube-front">N</div>
+                        <div class="cube-face cube-back">C</div>
+                        <div class="cube-face cube-right">L</div>
+                        <div class="cube-face cube-left">A</div>
+                        <div class="cube-face cube-top">N</div>
+                        <div class="cube-face cube-bottom">R</div>
+                    </div>
+                </div>
+                <div class="logo-text-3d">
+                    <div class="logo-text">
+                        <span>Nicklancer</span>
+                        <div class="text-3d-layer">Nicklancer</div>
+                        <div class="text-3d-layer">Nicklancer</div>
+                        <div class="text-3d-layer">Nicklancer</div>
+                    </div>
+                    <div class="logo-subtitle">PROFESSIONAL DEVELOPER</div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <!-- Navigation -->
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="active" onclick="showSection('home')">🏠 Home</a></li>
+                    <li><a href="#profile" onclick="showSection('profile')">👤 Profile</a></li>
+                    <li><a href="#services" onclick="showSection('services')">💼 Services</a></li>
+                    <li><a href="#technologies" onclick="showSection('technologies')">⚙️ Technologies</a></li>
+                    <li><a href="#dashboard" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+                    <li><a href="#courses" onclick="showSection('courses')">🎓 Courses</a></li>
+                    <li><a href="#contact" onclick="showSection('contact')">📞 Contact</a></li>
+                </ul>
+            </nav>
+            
+            <!-- User Menu -->
+            <div class="user-menu">
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn-login" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+                <div id="userInfo" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="user-avatar" id="userAvatar"></div>
+                        <div style="text-align: right;">
+                            <div id="userName" style="font-weight: 600; color: var(--primary); font-size: 0.9rem;"></div>
+                            <button class="btn-logout" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="login-modal-overlay" id="loginModal">
+        <div class="login-modal">
+            <button class="login-modal-close" onclick="closeLoginModal()">&times;</button>
+            <h2 class="login-modal-title">🔐 User Login</h2>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-envelope"></i>
+                        <label for="loginEmail">Email Address *</label>
+                    </div>
+                    <input type="email" id="loginEmail" class="form-control" required placeholder="Enter your email">
+                    <div id="loginEmailError" style="color: var(--danger); font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-lock"></i>
+                        <label for="loginPassword">Password *</label>
+                    </div>
+                    <input type="password" id="loginPassword" class="form-control" required placeholder="Enter your password">
+                    <div id="loginPasswordError" style="color: var(--danger); font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                </div>
+                
+                <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe" style="margin-left: 5px;">Remember me</label>
+                    </div>
+                    <a href="#" style="color: var(--secondary); text-decoration: none;">Forgot Password?</a>
+                </div>
+                
+                <div style="background: #f0f9f0; padding: 15px; border-radius: var(--border-radius); margin: 20px 0; border-left: 4px solid var(--secondary);">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">Demo Login</h4>
+                    <p style="margin: 5px 0; color: var(--gray);">Email: <strong>client@example.com</strong></p>
+                    <p style="margin: 5px 0; color: var(--gray);">Password: <strong>password123</strong></p>
+                    <p style="margin: 5px 0; font-size: 0.9rem; color: var(--gray);">Or use any email/password to create a new account</p>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: var(--gray);">Don't have an account? <a href="#" style="color: var(--secondary);" onclick="showSignupForm()">Sign up here</a></p>
+                </div>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" onsubmit="handleSignup(event)" style="display: none;">
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-user"></i>
+                        <label for="signupName">Full Name *</label>
+                    </div>
+                    <input type="text" id="signupName" class="form-control" required placeholder="Enter your full name">
+                    <div id="signupNameError" style="color: var(--danger); font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-envelope"></i>
+                        <label for="signupEmail">Email Address *</label>
+                    </div>
+                    <input type="email" id="signupEmail" class="form-control" required placeholder="Enter your email">
+                    <div id="signupEmailError" style="color: var(--danger); font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-phone"></i>
+                        <label for="signupPhone">Phone Number</label>
+                    </div>
+                    <input type="tel" id="signupPhone" class="form-control" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-lock"></i>
+                        <label for="signupPassword">Password *</label>
+                    </div>
+                    <input type="password" id="signupPassword" class="form-control" required placeholder="Create a password">
+                    <div id="signupPasswordError" style="color: var(--danger); font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-lock"></i>
+                        <label for="confirmPassword">Confirm Password *</label>
+                    </div>
+                    <input type="password" id="confirmPassword" class="form-control" required placeholder="Confirm your password">
+                    <div id="confirmPasswordError" style="color: var(--danger); font-size: 0.8rem; margin-top: 5px; display: none;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: var(--gray);">Already have an account? <a href="#" style="color: var(--secondary);" onclick="showLoginForm()">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home" class="section">
+        <div class="hero">
+            <div class="container">
+                <h1>🚀 Professional Developer & Tech Expert</h1>
+                <p>Transforming Ideas into Digital Solutions ✨</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i> View Profile
+                    </button>
+                    <a href="https://wa.me/254762674852" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>📈 Projects Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p>⭐ Client Satisfaction</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>🔄 Support Available</p>
+                </div>
+                <div class="stat-card">
+                    <h3>KES 10M+</h3>
+                    <p>💰 Revenue Generated</p>
+                </div>
+            </div>
+
+            <!-- Profile Preview -->
+            <div style="text-align: center; margin: 80px 0;">
+                <h2 class="section-title">👋 Meet Nicklancer</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; background: white; padding: 40px; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Nicklancer - Code Development" 
+                                 style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 5px solid var(--secondary); box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+                        </div>
+                        <div style="text-align: left;">
+                            <h3 style="color: var(--primary); margin-bottom: 10px; font-size: 1.8rem;">Nicklancer</h3>
+                            <p style="color: var(--secondary); font-weight: 600; margin-bottom: 15px;">💻 Full-Stack Developer & Tech Consultant</p>
+                            <p style="color: var(--gray); margin-bottom: 20px;">
+                                Passionate developer with expertise in web, mobile, and AI solutions. 
+                                Helping businesses transform through innovative technology solutions.
+                            </p>
+                            <button class="btn btn-primary" onclick="showSection('profile')">
+                                <i class="fas fa-user-circle"></i> View Full Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Government Services Preview -->
+            <div style="text-align: center; margin: 80px 0;">
+                <h2 class="section-title">🏛️ Government Services</h2>
+                <p style="text-align: center; margin-bottom: 40px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Professional assistance with government services including KUCCPS, KRA, HELB, and more.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                    <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                        <div style="width: 70px; height: 70px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--kuccps-purple), #9b59b6); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4 style="color: var(--kuccps-purple); margin: 15px 0 10px;">KUCCPS</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">University & College Placements</p>
+                    </div>
+                    <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                        <div style="width: 70px; height: 70px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--kra-red), #e74c3c); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h4 style="color: var(--kra-red); margin: 15px 0 10px;">KRA</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Tax Returns & PIN Services</p>
+                    </div>
+                    <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                        <div style="width: 70px; height: 70px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--helb-green), #229954); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h4 style="color: var(--helb-green); margin: 15px 0 10px;">HELB</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Student Loans & Applications</p>
+                    </div>
+                    <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                        <div style="width: 70px; height: 70px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--government-blue), #34495e); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h4 style="color: var(--government-blue); margin: 15px 0 10px;">All Government</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Complete Government Services</p>
+                    </div>
+                </div>
+                <button class="btn btn-government" onclick="showSection('services')" style="margin-top: 40px;">
+                    <i class="fas fa-landmark"></i> View All Government Services
+                </button>
+            </div>
+
+            <!-- Quick Services Preview -->
+            <div style="text-align: center; margin: 80px 0;">
+                <h2 class="section-title">🌟 Popular Services</h2>
+                <div class="services-container" style="margin-top: 40px;">
+                    <div class="service-card">
+                        <div class="service-header" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                            <div class="service-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3>Landing Page</h3>
+                        </div>
+                        <div class="service-body">
+                            <div class="service-price">KES 7,000</div>
+                            <p class="service-description">🌐 Single page design, contact form, responsive, basic SEO.</p>
+                            <button class="btn btn-primary" onclick="showSection('services')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-header" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                            <div class="service-icon">
+                                <i class="fab fa-android"></i>
+                            </div>
+                            <h3>Android App</h3>
+                        </div>
+                        <div class="service-body">
+                            <div class="service-price">KES 30,000</div>
+                            <p class="service-description">📱 Basic Android app with 3-5 screens, simple functionality.</p>
+                            <button class="btn btn-primary" onclick="showSection('services')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-header" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                            <div class="service-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>AI Chatbot</h3>
+                        </div>
+                        <div class="service-body">
+                            <div class="service-price">KES 5,000</div>
+                            <p class="service-description">🤖 Intelligent chatbots for websites and social media.</p>
+                            <button class="btn btn-primary" onclick="showSection('services')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Technologies Preview -->
+            <div style="text-align: center; margin: 80px 0;">
+                <h2 class="section-title">⚡ Technologies I Use</h2>
+                <p style="text-align: center; margin-bottom: 40px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                    I work with a wide range of modern technologies to deliver cutting-edge solutions.
+                </p>
+                <div class="technologies-container" style="margin-top: 40px;">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h4>HTML5</h4>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-css3-alt"></i>
+                        </div>
+                        <h4>CSS3</h4>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <h4>JavaScript</h4>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <h4>React</h4>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <h4>Node.js</h4>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h4>Python</h4>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="showSection('technologies')" style="margin-top: 40px;">
+                    <i class="fas fa-code"></i> View All Technologies
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile" class="section" style="display: none;">
+        <div class="profile-section">
+            <div class="container">
+                <h1 class="section-title">👤 My Profile</h1>
+                
+                <div class="profile-container">
+                    <!-- Profile Images -->
+                    <div class="profile-image">
+                        <img id="mainProfileImage" 
+                             src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Nicklancer - Code Development" 
+                             class="main-profile-img">
+                        
+                        <div class="profile-gallery">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Code Development" 
+                                 class="gallery-thumb active" 
+                                 onclick="changeProfileImage(this.src)">
+                            
+                            <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Web Development" 
+                                 class="gallery-thumb" 
+                                 onclick="changeProfileImage(this.src)">
+                            
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="AI & Machine Learning" 
+                                 class="gallery-thumb" 
+                                 onclick="changeProfileImage(this.src)">
+                            
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Mobile Development" 
+                                 class="gallery-thumb" 
+                                 onclick="changeProfileImage(this.src)">
+                            
+                            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Data Analysis" 
+                                 class="gallery-thumb" 
+                                 onclick="changeProfileImage(this.src)">
+                            
+                            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="Cloud Computing" 
+                                 class="gallery-thumb" 
+                                 onclick="changeProfileImage(this.src)">
+                        </div>
+                        
+                        <div style="margin-top: 30px;">
+                            <a href="https://wa.me/254762674852" target="_blank" class="btn btn-whatsapp" style="width: 100%;">
+                                <i class="fab fa-whatsapp"></i> Contact Me on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Information -->
+                    <div class="profile-info">
+                        <h2 class="profile-name">Nicklancer</h2>
+                        <p class="profile-title">💻 Full-Stack Developer | 🤖 AI Specialist | 📊 Tech Consultant</p>
+                        
+                        <div class="profile-bio">
+                            <p>I'm a passionate and experienced developer with over 5 years of expertise in creating digital solutions that transform businesses. My journey in technology started with simple websites and has evolved into complex AI systems, mobile applications, and enterprise software.</p>
+                            
+                            <p>I believe in creating technology that not only works but also delivers real value to businesses. My approach combines technical excellence with deep understanding of business needs, ensuring that every solution I create drives growth and efficiency.</p>
+                            
+                            <p>Based in Nairobi, Kenya, I've worked with clients across Africa and globally, helping them leverage technology to achieve their business goals.</p>
+                            
+                            <div style="background: rgba(39, 174, 96, 0.1); padding: 20px; border-radius: var(--border-radius); margin: 20px 0; border-left: 4px solid var(--secondary);">
+                                <h4 style="color: var(--primary); margin-bottom: 10px;">🎯 My Mission</h4>
+                                <p style="color: var(--gray); margin: 0;">To empower businesses through innovative technology solutions that solve real-world problems and drive digital transformation.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>📍 Location</h4>
+                                    <p>Nairobi, Kenya</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>📅 Experience</h4>
+                                    <p>5+ Years</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>🎓 Education</h4>
+                                    <p>Computer Science</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-language"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>🗣️ Languages</h4>
+                                    <p>English, Swahili</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>📅 Availability</h4>
+                                    <p>Available for Projects</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>📜 Certifications</h4>
+                                    <p>AWS, Google Cloud</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>📊 Projects Completed</h4>
+                                    <p>50+</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>⭐ Rating</h4>
+                                    <p>5.0/5.0</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 30px 0;">
+                            <h3 style="color: var(--primary); margin-bottom: 15px;">🎯 Skills & Expertise</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">🌐 Web Development</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">📱 Mobile Apps</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">🤖 AI & Machine Learning</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">🗄️ Database Design</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">☁️ Cloud Computing</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">🔍 SEO Optimization</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">🎨 UI/UX Design</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">📋 Project Management</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">🔒 Cybersecurity</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">📊 Data Analysis</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">⚡ API Development</span>
+                                <span style="background: rgba(39, 174, 96, 0.1); color: var(--secondary); padding: 8px 16px; border-radius: 20px; font-weight: 600;">📱 Cross-Platform Apps</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 30px 0;">
+                            <h3 style="color: var(--primary); margin-bottom: 15px;">📈 Work Process</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                                <div style="background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                                    <div style="width: 50px; height: 50px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold;">1</div>
+                                    <h4 style="color: var(--primary); margin-bottom: 10px;">Discovery</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Understanding your requirements and goals</p>
+                                </div>
+                                <div style="background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                                    <div style="width: 50px; height: 50px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold;">2</div>
+                                    <h4 style="color: var(--primary); margin-bottom: 10px;">Planning</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Creating project roadmap and architecture</p>
+                                </div>
+                                <div style="background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                                    <div style="width: 50px; height: 50px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold;">3</div>
+                                    <h4 style="color: var(--primary); margin-bottom: 10px;">Development</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Building the solution with best practices</p>
+                                </div>
+                                <div style="background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center;">
+                                    <div style="width: 50px; height: 50px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold;">4</div>
+                                    <h4 style="color: var(--primary); margin-bottom: 10px;">Delivery</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Testing, deployment, and support</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="https://wa.me/254762674852" target="_blank" class="social-link">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="mailto:nicholusmwariri40@gmail.com" class="social-link">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="section" style="display: none;">
+        <div class="services-section">
+            <div class="container">
+                <h2 class="section-title">💼 My Services</h2>
+                
+                <!-- Government Services -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">🏛️ Government Services Assistance</h3>
+                <p style="text-align: center; margin-bottom: 30px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Get professional assistance with various government services and applications. I help clients navigate complex government processes efficiently.
+                </p>
+                <div class="services-container" id="governmentServices">
+                    <!-- Government services will load here -->
+                </div>
+
+                <!-- Web Development Services -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">🌐 Web Development</h3>
+                <div class="services-container" id="webServices">
+                    <!-- Web services will load here -->
+                </div>
+
+                <!-- Android App Development -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">📱 Android App Development</h3>
+                <div class="services-container" id="androidServices">
+                    <!-- Android services will load here -->
+                </div>
+
+                <!-- AI & Other Services -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">🤖 AI & Other Services</h3>
+                <div class="services-container" id="aiServices">
+                    <!-- AI services will load here -->
+                </div>
+
+                <!-- SEO Services -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">🔍 SEO & Tutoring Services</h3>
+                <div class="services-container" id="seoServices">
+                    <!-- SEO services will load here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Page -->
+    <section id="technologies" class="section" style="display: none;">
+        <div class="technologies-section">
+            <div class="container">
+                <h2 class="section-title">⚡ Technologies I Use</h2>
+                <p style="text-align: center; margin-bottom: 40px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                    I'm proficient in a wide range of modern technologies, frameworks, and tools to deliver comprehensive solutions.
+                </p>
+                
+                <!-- Frontend Technologies -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">🎨 Frontend Development</h3>
+                <div class="technologies-container" id="frontendTech">
+                    <!-- Frontend technologies will load here -->
+                </div>
+
+                <!-- Backend Technologies -->
+                <h3 style="text-align: center; margin: 60px 0 20px; color: var(--primary);">⚙️ Backend Development</h3>
+                <div class="technologies-container" id="backendTech">
+                    <!-- Backend technologies will load here -->
+                </div>
+
+                <!-- Mobile & Database -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
+                    <div>
+                        <h3 style="text-align: center; margin: 20px 0; color: var(--primary);">📱 Mobile Development</h3>
+                        <div class="technologies-container" id="mobileTech">
+                            <!-- Mobile technologies will load here -->
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="text-align: center; margin: 20px 0; color: var(--primary);">🗄️ Database & DevOps</h3>
+                        <div class="technologies-container" id="devopsTech">
+                            <!-- DevOps technologies will load here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title" id="modalServiceName">📋 Book Service</h2>
+            
+            <div id="bookingSummary" style="background: #f0f9f0; padding: 20px; border-radius: var(--border-radius); margin-bottom: 20px; border-left: 4px solid var(--success);">
+                <!-- Booking summary will load here -->
+            </div>
+            
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-user"></i>
+                        <label for="clientName">Full Name *</label>
+                    </div>
+                    <input type="text" id="clientName" class="form-control" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-envelope"></i>
+                        <label for="clientEmail">Email Address *</label>
+                    </div>
+                    <input type="email" id="clientEmail" class="form-control" required placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-phone"></i>
+                        <label for="clientPhone">Phone Number *</label>
+                    </div>
+                    <input type="tel" id="clientPhone" class="form-control" required placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-file-alt"></i>
+                        <label for="projectDetails">Project Details *</label>
+                    </div>
+                    <textarea id="projectDetails" class="form-control" rows="4" required placeholder="Describe your project requirements..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-clock"></i>
+                        <label for="timeline">Preferred Timeline</label>
+                    </div>
+                    <select id="timeline" class="form-control">
+                        <option value="ASAP">⚡ As Soon As Possible</option>
+                        <option value="1-2 weeks">📅 1-2 Weeks</option>
+                        <option value="1 month">🗓️ 1 Month</option>
+                        <option value="2-3 months">⏳ 2-3 Months</option>
+                    </select>
+                </div>
+                
+                <div style="background: #f0f9f0; padding: 20px; border-radius: var(--border-radius); margin: 20px 0; border-left: 4px solid var(--secondary);">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">💰 Payment Information</h4>
+                    <p><i class="fas fa-money-bill-wave form-icon"></i><strong>Deposit Required:</strong> 50% of total amount to start project</p>
+                    <p><i class="fas fa-credit-card form-icon"></i><strong>Balance Due:</strong> Upon project completion</p>
+                    <p><i class="fas fa-wallet form-icon"></i><strong>Payment Methods:</strong> M-Pesa, Bank Transfer</p>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-check"></i> Submit Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Enrollment Modal -->
+    <div class="course-modal-overlay" id="courseModal">
+        <div class="course-modal">
+            <button class="course-modal-close" onclick="closeCourseModal()">&times;</button>
+            <h2 class="course-modal-title" id="courseModalName">🎓 Enroll in Course</h2>
+            
+            <div class="course-modal-price" id="courseModalPrice">KES 0</div>
+            <div class="course-modal-duration" id="courseModalDuration">⏰ Duration: 0 Weeks</div>
+            
+            <form id="enrollmentForm" onsubmit="submitEnrollment(event)">
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-user"></i>
+                        <label for="studentName">Full Name *</label>
+                    </div>
+                    <input type="text" id="studentName" class="form-control" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-envelope"></i>
+                        <label for="studentEmail">Email Address *</label>
+                    </div>
+                    <input type="email" id="studentEmail" class="form-control" required placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-phone"></i>
+                        <label for="studentPhone">Phone Number *</label>
+                    </div>
+                    <input type="tel" id="studentPhone" class="form-control" required placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-chart-line"></i>
+                        <label for="studentExperience">Previous Experience</label>
+                    </div>
+                    <select id="studentExperience" class="form-control">
+                        <option value="beginner">👶 Beginner (No experience)</option>
+                        <option value="intermediate">👨‍🎓 Intermediate (Some experience)</option>
+                        <option value="advanced">👨‍🏫 Advanced (Experienced)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <label for="preferredSchedule">Preferred Schedule</label>
+                    </div>
+                    <select id="preferredSchedule" class="form-control">
+                        <option value="weekdays">📅 Weekdays (Morning)</option>
+                        <option value="weekdays_evening">🌙 Weekdays (Evening)</option>
+                        <option value="weekends">🎉 Weekends</option>
+                        <option value="flexible">🔄 Flexible</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <div class="enrollment-form-icon">
+                        <i class="fas fa-bullseye"></i>
+                        <label for="learningGoals">Learning Goals *</label>
+                    </div>
+                    <textarea id="learningGoals" class="form-control" rows="3" required placeholder="🎯 What do you hope to achieve from this course?"></textarea>
+                </div>
+                
+                <div style="background: #f0f9f0; padding: 20px; border-radius: var(--border-radius); margin: 20px 0; border-left: 4px solid var(--secondary);">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">📚 Course Information</h4>
+                    <p><i class="fas fa-video form-icon"></i><strong>Course Includes:</strong> Zoom sessions, course materials, assignments, projects</p>
+                    <p><i class="fas fa-money-check-alt form-icon"></i><strong>Payment:</strong> Full payment required before course starts</p>
+                    <p><i class="fas fa-clock form-icon"></i><strong>Schedule:</strong> Flexible timing based on your availability</p>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-enroll" style="width: 100%;">
+                        <i class="fas fa-graduation-cap"></i> Submit Enrollment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="section" style="display: none;">
+        <div class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="section-title">📊 My Bookings Dashboard</h1>
+                    <button class="btn btn-primary" onclick="showSection('services')">
+                        <i class="fas fa-plus"></i> New Booking
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalBookings">0</h3>
+                        <p>📋 Total Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalPaid">KES 0</h3>
+                        <p>💰 Total Paid</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalDue">KES 0</h3>
+                        <p>💳 Amount Due</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="completedBookings">0</h3>
+                        <p>✅ Completed</p>
+                    </div>
+                </div>
+
+                <!-- Payment Progress -->
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>📈 Payment Progress</span>
+                        <span id="paymentPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="paymentProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('all')">📁 All Bookings</button>
+                    <button class="tab" onclick="showTab('pending')">⏳ Pending</button>
+                    <button class="tab" onclick="showTab('in-progress')">🔄 In Progress</button>
+                    <button class="tab" onclick="showTab('completed')">✅ Completed</button>
+                </div>
+
+                <!-- Bookings List -->
+                <div id="allTab" class="tab-content active">
+                    <div class="bookings-list" id="allBookings">
+                        <!-- All bookings will load here -->
+                    </div>
+                </div>
+
+                <div id="pendingTab" class="tab-content">
+                    <div class="bookings-list" id="pendingBookings">
+                        <!-- Pending bookings will load here -->
+                    </div>
+                </div>
+
+                <div id="inProgressTab" class="tab-content">
+                    <div class="bookings-list" id="inProgressBookings">
+                        <!-- In progress bookings will load here -->
+                    </div>
+                </div>
+
+                <div id="completedTab" class="tab-content">
+                    <div class="bookings-list" id="completedBookings">
+                        <!-- Completed bookings will load here -->
+                    </div>
+                </div>
+
+                <!-- No Bookings Message -->
+                <div id="noBookings" style="text-align: center; padding: 50px; display: none;">
+                    <i class="fas fa-calendar" style="font-size: 4rem; color: var(--icon-blue); margin-bottom: 20px;"></i>
+                    <h3>📭 No Bookings Yet</h3>
+                    <p>You haven't made any bookings yet. Start by exploring our services!</p>
+                    <button class="btn btn-primary" onclick="showSection('services')" style="margin-top: 20px;">
+                        Browse Services
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="section" style="display: none;">
+        <div class="courses-section">
+            <div class="container">
+                <h2 class="section-title">🎓 Zoom Courses I Offer</h2>
+                <p style="text-align: center; margin-bottom: 50px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                    📚 Learn from an expert through personalized one-on-one Zoom sessions. All courses include practical projects, assignments, and lifetime access to course materials.
+                </p>
+                
+                <div class="courses-container" id="coursesList">
+                    <!-- Courses will load here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="section" style="display: none;">
+        <div class="contact-section">
+            <div class="container">
+                <h2 class="section-title">📞 Contact Me</h2>
+                
+                <div class="contact-grid">
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <h3 style="color: var(--primary); margin-bottom: 30px;">📍 Get In Touch</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>👤 Name</h4>
+                                <p>Nicklancer</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>💬 WhatsApp</h4>
+                                <p>+254 762 674 852</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>📧 Email</h4>
+                                <p>nicholusmwariri40@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>📍 Location</h4>
+                                <p>Nairobi, Kenya</p>
+                            </div>
+                        </div>
+                        
+                        <a href="https://wa.me/254762674852" target="_blank" class="btn btn-whatsapp" style="width: 100%; margin-top: 20px;">
+                            <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                        </a>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="contact-info">
+                        <h3 style="color: var(--primary); margin-bottom: 30px;">✉️ Send Message</h3>
+                        <form onsubmit="sendContactMessage(event)">
+                            <div class="form-group">
+                                <div class="enrollment-form-icon">
+                                    <i class="fas fa-user"></i>
+                                    <label for="contactName">Your Name *</label>
+                                </div>
+                                <input type="text" id="contactName" class="form-control" required placeholder="Enter your name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="enrollment-form-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <label for="contactEmail">Your Email *</label>
+                                </div>
+                                <input type="email" id="contactEmail" class="form-control" required placeholder="Enter your email">
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="enrollment-form-icon">
+                                    <i class="fas fa-tag"></i>
+                                    <label for="contactSubject">Subject *</label>
+                                </div>
+                                <input type="text" id="contactSubject" class="form-control" required placeholder="Enter subject">
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="enrollment-form-icon">
+                                    <i class="fas fa-comment"></i>
+                                    <label for="contactMessage">Message *</label>
+                                </div>
+                                <textarea id="contactMessage" class="form-control" rows="5" required placeholder="Type your message here..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== NOTIFICATION CONFIGURATION =====
+        const NOTIFICATION_CONFIG = {
+            yourEmail: 'nicholusmwariri40@gmail.com',
+            yourPhone: '254762674852',
+            yourName: 'Nicklancer'
+        };
+
+        // ===== DEBUG CONSOLE =====
+        const DEBUG = true;
+        
+        function logDebug(message, data = null) {
+            if (DEBUG) {
+                console.log(`🔧 DEBUG: ${message}`, data ? data : '');
+            }
+        }
+
+        // ===== DATA STORAGE =====
+        let bookings = JSON.parse(localStorage.getItem('nicklancerBookings')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('nicklancerCurrentUser')) || null;
+        let registeredUsers = JSON.parse(localStorage.getItem('nicklancerUsers')) || [
+            {
+                name: 'Demo Client',
+                email: 'client@example.com',
+                password: 'password123',
+                phone: '+254712345678',
+                signupDate: '2023-01-01'
+            }
+        ];
+        let selectedService = null;
+        let selectedCourse = null;
+
+        // ===== NOTIFICATION FUNCTIONS =====
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--primary)'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 350px;
+                animation: slideIn 0.3s ease;
+                border-left: 4px solid ${type === 'success' ? '#229954' : type === 'error' ? '#c0392b' : '#1a252f'};
+            `;
+            
+            const icon = type === 'success' ? 'fas fa-check-circle' : 
+                         type === 'error' ? 'fas fa-exclamation-circle' : 
+                         'fas fa-info-circle';
+            
+            notification.innerHTML = `
+                <i class="${icon}" style="font-size: 1.2rem;"></i>
+                <div style="flex: 1;">${message}</div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+            
+            logDebug(`Notification shown: ${type}`, message.substring(0, 100));
+        }
+
+        // ===== AUTHENTICATION FUNCTIONS =====
+        function checkAuthStatus() {
+            // Check for user in localStorage (remember me) or sessionStorage (temporary)
+            const sessionUser = JSON.parse(sessionStorage.getItem('nicklancerCurrentUser'));
+            const localUser = JSON.parse(localStorage.getItem('nicklancerCurrentUser'));
+            
+            currentUser = sessionUser || localUser || null;
+            
+            if (currentUser) {
+                showUserInfo();
+            } else {
+                showLoginButton();
+            }
+        }
+
+        function showUserInfo() {
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+            
+            if (authButtons) authButtons.style.display = 'none';
+            if (userInfo) userInfo.style.display = 'flex';
+            if (userAvatar && currentUser) {
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+                const colors = ['#27ae60', '#3498db', '#9b59b6', '#e74c3c', '#f39c12', '#1abc9c'];
+                const colorIndex = currentUser.name.charCodeAt(0) % colors.length;
+                userAvatar.style.backgroundColor = colors[colorIndex];
+            }
+            if (userName && currentUser) {
+                userName.textContent = currentUser.name;
+            }
+        }
+
+        function showLoginButton() {
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userInfo) userInfo.style.display = 'none';
+        }
+
+        function openLoginModal() {
+            const loginModal = document.getElementById('loginModal');
+            if (loginModal) {
+                loginModal.style.display = 'flex';
+                showLoginForm();
+            }
+        }
+
+        function closeLoginModal() {
+            const loginModal = document.getElementById('loginModal');
+            if (loginModal) {
+                loginModal.style.display = 'none';
+            }
+        }
+
+        function showLoginForm() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (loginForm) loginForm.style.display = 'block';
+            if (signupForm) signupForm.style.display = 'none';
+            
+            clearFieldErrors();
+            document.getElementById('loginForm').reset();
+        }
+
+        function showSignupForm() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (loginForm) loginForm.style.display = 'none';
+            if (signupForm) signupForm.style.display = 'block';
+            
+            clearFieldErrors();
+            document.getElementById('signupForm').reset();
+        }
+
+        // ===== STRONG EMAIL VALIDATION FUNCTION =====
+        function validateEmail(email) {
+            // Remove whitespace
+            email = email.trim();
+            
+            // Strong email regex
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            
+            if (!emailRegex.test(email)) {
+                return {
+                    valid: false,
+                    message: 'Please enter a valid email address (e.g., user@example.com)'
+                };
+            }
+            
+            // Check for consecutive dots
+            if (email.indexOf('..') !== -1) {
+                return {
+                    valid: false,
+                    message: 'Email contains consecutive dots'
+                };
+            }
+            
+            // Check for invalid patterns
+            if (email.indexOf('.@') !== -1 || email.indexOf('@.') !== -1) {
+                return {
+                    valid: false,
+                    message: 'Invalid email format'
+                };
+            }
+            
+            // Check for valid domain
+            const domain = email.split('@')[1];
+            if (!domain || domain.indexOf('.') === -1) {
+                return {
+                    valid: false,
+                    message: 'Please enter a complete email address with domain'
+                };
+            }
+            
+            // Check domain parts
+            const domainParts = domain.split('.');
+            if (domainParts.length < 2 || domainParts[1].length < 2) {
+                return {
+                    valid: false,
+                    message: 'Please enter a valid email domain'
+                };
+            }
+            
+            // Check for disposable email domains
+            const disposableDomains = [
+                'tempmail', 'mailinator', 'guerrillamail', 'sharklasers', 
+                'trashmail', 'fakeinbox', 'yopmail', '10minutemail',
+                'temp-mail', 'dispostable', 'maildrop'
+            ];
+            
+            const isDisposable = disposableDomains.some(disposable => domain.includes(disposable));
+            if (isDisposable) {
+                return {
+                    valid: false,
+                    message: 'Please use a permanent email address, not a temporary one'
+                };
+            }
+            
+            return {
+                valid: true,
+                message: 'Valid email address'
+            };
+        }
+
+        function validateLogin(email, password) {
+            logDebug('Validating login for:', email);
+            
+            // First validate email format
+            const emailValidation = validateEmail(email);
+            if (!emailValidation.valid) {
+                return { success: false, message: emailValidation.message };
+            }
+            
+            // Find user
+            const user = registeredUsers.find(u => u.email === email);
+            
+            if (!user) {
+                logDebug('User not found');
+                return { success: false, message: 'Email not found. Please sign up first.' };
+            }
+            
+            if (user.password !== password) {
+                logDebug('Password incorrect');
+                return { success: false, message: 'Incorrect password. Please try again.' };
+            }
+            
+            logDebug('Login successful for:', user.name);
+            return { success: true, user };
+        }
+
+        function registerUser(userData) {
+            logDebug('Registering new user:', userData.email);
+            
+            // First validate email format
+            const emailValidation = validateEmail(userData.email);
+            if (!emailValidation.valid) {
+                return { success: false, message: emailValidation.message };
+            }
+            
+            // Check if user already exists
+            const existingUser = registeredUsers.find(u => u.email === userData.email);
+            if (existingUser) {
+                logDebug('User already exists:', userData.email);
+                return { 
+                    success: false, 
+                    message: 'Email already registered. Please login instead.' 
+                };
+            }
+            
+            // Validate password
+            if (userData.password.length < 6) {
+                return { 
+                    success: false, 
+                    message: 'Password must be at least 6 characters long.' 
+                };
+            }
+            
+            // Add new user
+            const newUser = {
+                name: userData.name,
+                email: userData.email,
+                phone: userData.phone || '',
+                password: userData.password,
+                signupDate: new Date().toISOString()
+            };
+            
+            registeredUsers.push(newUser);
+            saveUsers();
+            
+            logDebug('User registered successfully:', newUser.name);
+            return { success: true, user: newUser };
+        }
+
+        function saveUsers() {
+            localStorage.setItem('nicklancerUsers', JSON.stringify(registeredUsers));
+            logDebug('Users saved to localStorage');
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            
+            if (field && errorDiv) {
+                field.style.borderColor = 'var(--danger)';
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+                
+                // Clear error on input
+                field.addEventListener('input', function clearError() {
+                    field.style.borderColor = '';
+                    errorDiv.style.display = 'none';
+                    field.removeEventListener('input', clearError);
+                });
+            }
+        }
+
+        function clearFieldErrors() {
+            ['loginEmail', 'loginPassword', 'signupEmail', 'signupPassword', 'confirmPassword'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const errorDiv = document.getElementById(fieldId + 'Error');
+                
+                if (field) field.style.borderColor = '';
+                if (errorDiv) errorDiv.style.display = 'none';
+            });
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            clearFieldErrors();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Basic validation
+            if (!email) {
+                showFieldError('loginEmail', 'Email is required');
+                return;
+            }
+            
+            if (!password) {
+                showFieldError('loginPassword', 'Password is required');
+                return;
+            }
+            
+            // Validate email format using strong validation
+            const emailValidation = validateEmail(email);
+            if (!emailValidation.valid) {
+                showFieldError('loginEmail', emailValidation.message);
+                return;
+            }
+            
+            // Validate credentials
+            const result = validateLogin(email, password);
+            
+            if (!result.success) {
+                if (result.message.includes('Email not found')) {
+                    showFieldError('loginEmail', result.message);
+                } else if (result.message.includes('Incorrect password')) {
+                    showFieldError('loginPassword', result.message);
+                } else {
+                    showNotification(result.message, 'error');
+                }
+                
+                // Add shake animation
+                const loginForm = document.getElementById('loginForm');
+                loginForm.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    loginForm.style.animation = '';
+                }, 500);
+                return;
+            }
+            
+            // Success - proceed with login
+            currentUser = {
+                name: result.user.name,
+                email: result.user.email,
+                phone: result.user.phone || '',
+                loginTime: new Date().toISOString()
+            };
+            
+            if (rememberMe) {
+                localStorage.setItem('nicklancerCurrentUser', JSON.stringify(currentUser));
+                sessionStorage.removeItem('nicklancerCurrentUser');
+            } else {
+                sessionStorage.setItem('nicklancerCurrentUser', JSON.stringify(currentUser));
+                localStorage.removeItem('nicklancerCurrentUser');
+            }
+            
+            showUserInfo();
+            closeLoginModal();
+            showNotification(`✅ Welcome back, ${currentUser.name}!`);
+            document.getElementById('loginForm').reset();
+            
+            // If on dashboard or trying to access protected section, show it
+            const currentHash = window.location.hash.slice(1);
+            if (currentHash === 'dashboard') {
+                showSection('dashboard');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            clearFieldErrors();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!name) {
+                showFieldError('signupName', 'Full name is required');
+                return;
+            }
+            
+            if (!email) {
+                showFieldError('signupEmail', 'Email is required');
+                return;
+            }
+            
+            if (!password) {
+                showFieldError('signupPassword', 'Password is required');
+                return;
+            }
+            
+            if (!confirmPassword) {
+                showFieldError('confirmPassword', 'Please confirm your password');
+                return;
+            }
+            
+            // Validate email format using strong validation
+            const emailValidation = validateEmail(email);
+            if (!emailValidation.valid) {
+                showFieldError('signupEmail', emailValidation.message);
+                return;
+            }
+            
+            // Password validation
+            if (password.length < 6) {
+                showFieldError('signupPassword', 'Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showFieldError('confirmPassword', 'Passwords do not match');
+                return;
+            }
+            
+            // Register user
+            const result = registerUser({
+                name,
+                email,
+                phone,
+                password
+            });
+            
+            if (!result.success) {
+                showFieldError('signupEmail', result.message);
+                return;
+            }
+            
+            // Auto-login after signup
+            currentUser = {
+                name: result.user.name,
+                email: result.user.email,
+                phone: result.user.phone || '',
+                signupDate: result.user.signupDate
+            };
+            
+            localStorage.setItem('nicklancerCurrentUser', JSON.stringify(currentUser));
+            sessionStorage.removeItem('nicklancerCurrentUser');
+            
+            // Update UI
+            showUserInfo();
+            closeLoginModal();
+            
+            showNotification(`🎉 Welcome to Nicklancer, ${currentUser.name}! Your account has been created successfully.`);
+            
+            // Reset form and switch to login form
+            document.getElementById('signupForm').reset();
+            showLoginForm();
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                const userName = currentUser ? currentUser.name : 'User';
+                
+                currentUser = null;
+                localStorage.removeItem('nicklancerCurrentUser');
+                sessionStorage.removeItem('nicklancerCurrentUser');
+                
+                showLoginButton();
+                
+                showNotification(`👋 Goodbye, ${userName}! You have been logged out successfully.`, 'info');
+                
+                // Return to home if on dashboard
+                const currentSection = document.querySelector('.section[style*="display: block"]');
+                if (currentSection && currentSection.id === 'dashboard') {
+                    showSection('home');
+                }
+            }
+        }
+
+        // ===== NAVIGATION =====
+        function showSection(sectionId) {
+            if (sectionId === 'dashboard' && !currentUser) {
+                showNotification('🔒 Please login to access your dashboard', 'error');
+                openLoginModal();
+                return;
+            }
+            
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.style.display = 'block';
+            }
+            
+            updateNavLinks(sectionId);
+            
+            if (sectionId === 'dashboard') {
+                loadDashboard();
+            }
+            
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.remove('show');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavLinks(activeId) {
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${activeId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // ===== PROFILE FUNCTIONS =====
+        function changeProfileImage(imageSrc) {
+            const mainProfileImage = document.getElementById('mainProfileImage');
+            if (mainProfileImage) {
+                mainProfileImage.src = imageSrc;
+            }
+            
+            document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+                thumb.classList.remove('active');
+                if (thumb.src === imageSrc || thumb.getAttribute('src') === imageSrc) {
+                    thumb.classList.add('active');
+                }
+            });
+        }
+
+        // ===== SERVICE ICONS MAPPING =====
+        const serviceIcons = {
+            1: 'fas fa-laptop-code',
+            2: 'fas fa-shopping-cart',
+            3: 'fas fa-store',
+            4: 'fas fa-building',
+            5: 'fab fa-android',
+            6: 'fas fa-mobile-alt',
+            7: 'fas fa-rocket',
+            8: 'fas fa-robot',
+            9: 'fas fa-comments',
+            10: 'fas fa-tools',
+            11: 'fas fa-cogs',
+            12: 'fas fa-chart-line',
+            13: 'fas fa-search',
+            14: 'fas fa-graduation-cap',
+            15: 'fas fa-university',
+            16: 'fas fa-file-invoice-dollar',
+            17: 'fas fa-hand-holding-usd',
+            18: 'fas fa-landmark',
+            19: 'fas fa-heartbeat',
+            20: 'fas fa-user-tie'
+        };
+
+        // ===== ALL SERVICES DATA =====
+        const allServices = {
+            government: [
+                {
+                    id: 15,
+                    name: 'KUCCPS Applications',
+                    price: 0,
+                    description: '🏛️ Apply for university and college placements online. Submit your applications and track your status easily.',
+                    category: 'Government Services',
+                    serviceClass: 'kuccps-service'
+                },
+                {
+                    id: 16,
+                    name: 'KRA Services',
+                    price: 0,
+                    description: '💰 File your tax returns, apply for PIN, and access all KRA services through our secure platform.',
+                    category: 'Government Services',
+                    serviceClass: 'kra-service'
+                },
+                {
+                    id: 17,
+                    name: 'HELB Services',
+                    price: 0,
+                    description: '🎓 Apply for student loans, check loan status, and manage your HELB account online.',
+                    category: 'Government Services',
+                    serviceClass: 'helb-service'
+                },
+                {
+                    id: 18,
+                    name: 'NHIF Services',
+                    price: 0,
+                    description: '🏥 Register for NHIF, make contributions, and access healthcare services registration.',
+                    category: 'Government Services',
+                    serviceClass: 'nhif-service'
+                },
+                {
+                    id: 19,
+                    name: 'NSSF Services',
+                    price: 0,
+                    description: '👨‍💼 Register for NSSF, check contributions, and process retirement benefits applications.',
+                    category: 'Government Services',
+                    serviceClass: 'nssf-service'
+                },
+                {
+                    id: 20,
+                    name: 'Other Government Services',
+                    price: 0,
+                    description: '🏛️ Access various other government services and applications through our comprehensive platform.',
+                    category: 'Government Services',
+                    serviceClass: 'government-service'
+                }
+            ],
+            web: [
+                {
+                    id: 1,
+                    name: 'Landing Page',
+                    price: 7000,
+                    description: '🌐 Single page design, contact form, responsive, basic SEO. Perfect for simple business presence.',
+                    category: 'Web Development'
+                },
+                {
+                    id: 2,
+                    name: 'Simple E-commerce',
+                    price: 12000,
+                    description: '🛒 Up to 20 products, shopping cart, M-Pesa payment. Great for small online stores.',
+                    category: 'Web Development'
+                },
+                {
+                    id: 3,
+                    name: 'Medium E-commerce',
+                    price: 22000,
+                    description: '🏬 Up to 100 products, user accounts, order tracking, inventory management. Ideal for growing businesses.',
+                    category: 'Web Development'
+                },
+                {
+                    id: 4,
+                    name: 'Full-Featured E-commerce',
+                    price: 50000,
+                    description: '🏢 Unlimited products, advanced analytics, multi-language, complete enterprise solution with 3 months support.',
+                    category: 'Web Development'
+                }
+            ],
+            android: [
+                {
+                    id: 5,
+                    name: 'Simple Android App',
+                    price: 30000,
+                    description: '📱 Basic Android app with 3-5 screens, simple functionality, and basic UI design.',
+                    category: 'Android App Development'
+                },
+                {
+                    id: 6,
+                    name: 'Medium Android App',
+                    price: 60000,
+                    description: '📲 Android app with 10+ screens, user authentication, database integration, and custom UI.',
+                    category: 'Android App Development'
+                },
+                {
+                    id: 7,
+                    name: 'Complete Feature Android App',
+                    price: 100000,
+                    description: '🚀 Full-featured Android app with advanced functionality, API integration, payment systems, push notifications, and admin panel.',
+                    category: 'Android App Development'
+                }
+            ],
+            ai: [
+                {
+                    id: 8,
+                    name: 'AI Agents',
+                    price: 10000,
+                    description: '🤖 Custom AI agents for automation and business processes.',
+                    category: 'AI & Other Services'
+                },
+                {
+                    id: 9,
+                    name: 'AI Chatbots',
+                    price: 5000,
+                    description: '💬 Intelligent chatbots for websites and social media.',
+                    category: 'AI & Other Services'
+                },
+                {
+                    id: 10,
+                    name: 'Website Management',
+                    price: 1500,
+                    monthly: true,
+                    description: '🛠️ Monthly maintenance, updates, and security.',
+                    category: 'AI & Other Services'
+                },
+                {
+                    id: 11,
+                    name: 'Custom Systems & Projects',
+                    price: 0,
+                    custom: true,
+                    description: '⚙️ Bespoke software solutions for your unique requirements.',
+                    category: 'AI & Other Services'
+                }
+            ],
+            seo: [
+                {
+                    id: 12,
+                    name: 'SEO Optimization - Full Service',
+                    price: 30000,
+                    monthly: true,
+                    description: '📊 Complete SEO management, keyword research, content optimization, link building, and monthly reports.',
+                    category: 'SEO & Tutoring Services'
+                },
+                {
+                    id: 13,
+                    name: 'SEO Optimization - Guided',
+                    price: 15000,
+                    monthly: true,
+                    description: '🔍 SEO consultation and guidance, keyword strategy, and monthly check-ins to help you optimize yourself.',
+                    category: 'SEO & Tutoring Services'
+                },
+                {
+                    id: 14,
+                    name: 'AI & Tech Tutoring',
+                    price: 1500,
+                    monthly: true,
+                    description: '👨‍🏫 Learn AI and technology through personalized Zoom sessions.',
+                    category: 'SEO & Tutoring Services'
+                }
+            ]
+        };
+
+        // ===== LOAD SERVICES =====
+        function loadAllServices() {
+            loadServiceCategory('governmentServices', allServices.government);
+            loadServiceCategory('webServices', allServices.web);
+            loadServiceCategory('androidServices', allServices.android);
+            loadServiceCategory('aiServices', allServices.ai);
+            loadServiceCategory('seoServices', allServices.seo);
+        }
+
+        function loadServiceCategory(containerId, services) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = services.map(service => createServiceCard(service)).join('');
+        }
+
+        function createServiceCard(service) {
+            const isMonthly = service.monthly ? '/month' : '';
+            const isCustom = service.custom ? ' (Custom Quote)' : '';
+            const iconClass = serviceIcons[service.id] || 'fas fa-cog';
+            const serviceClass = service.serviceClass || '';
+            
+            let btnClass = 'btn-primary';
+            if (serviceClass.includes('kuccps')) btnClass = 'btn-kuccps';
+            else if (serviceClass.includes('kra')) btnClass = 'btn-kra';
+            else if (serviceClass.includes('helb')) btnClass = 'btn-helb';
+            else if (serviceClass.includes('nhif')) btnClass = 'btn-nhif';
+            else if (serviceClass.includes('nssf')) btnClass = 'btn-nssf';
+            else if (serviceClass.includes('government')) btnClass = 'btn-government';
+            
+            let headerBackground = '';
+            if (serviceClass.includes('kuccps')) {
+                headerBackground = 'background: linear-gradient(135deg, var(--kuccps-purple), #9b59b6);';
+            } else if (serviceClass.includes('kra')) {
+                headerBackground = 'background: linear-gradient(135deg, var(--kra-red), #e74c3c);';
+            } else if (serviceClass.includes('helb')) {
+                headerBackground = 'background: linear-gradient(135deg, var(--helb-green), #229954);';
+            } else if (serviceClass.includes('nhif')) {
+                headerBackground = 'background: linear-gradient(135deg, var(--nhif-blue), #3498db);';
+            } else if (serviceClass.includes('nssf')) {
+                headerBackground = 'background: linear-gradient(135deg, var(--nssf-orange), #e67e22);';
+            } else if (serviceClass.includes('government')) {
+                headerBackground = 'background: linear-gradient(135deg, var(--government-blue), #34495e);';
+            } else {
+                headerBackground = 'background: linear-gradient(135deg, #27ae60, #229954);';
+            }
+            
+            const showPrice = serviceClass.includes('kuccps') || 
+                             serviceClass.includes('kra') || 
+                             serviceClass.includes('helb') || 
+                             serviceClass.includes('nhif') || 
+                             serviceClass.includes('nssf') || 
+                             serviceClass.includes('government') || 
+                             service.custom;
+            
+            return `
+                <div class="service-card ${serviceClass}">
+                    <div class="service-header" style="${headerBackground}">
+                        <div class="service-icon">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <h3>${service.name}</h3>
+                    </div>
+                    <div class="service-body">
+                        ${!showPrice ? `
+                            <div class="service-price">
+                                ${service.custom ? '📝 Consultation Based' : `KES ${service.price.toLocaleString()}${isMonthly}`}
+                                ${isCustom}
+                            </div>
+                        ` : ''}
+                        <p class="service-description">${service.description}</p>
+                        <button class="btn ${btnClass}" onclick="openBookingModal(${service.id})" style="width: 100%;">
+                            <i class="fas fa-calendar-plus"></i> ${service.name.includes('Tutoring') ? 'Book Tutoring' : (service.custom ? 'Request Service' : 'Book Now')}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ===== TECHNOLOGIES DATA =====
+        const technologies = {
+            frontend: [
+                { name: 'HTML5', icon: 'fab fa-html5' },
+                { name: 'CSS3', icon: 'fab fa-css3-alt' },
+                { name: 'JavaScript', icon: 'fab fa-js' },
+                { name: 'React', icon: 'fab fa-react' },
+                { name: 'Vue.js', icon: 'fab fa-vuejs' },
+                { name: 'Bootstrap', icon: 'fab fa-bootstrap' },
+                { name: 'Tailwind CSS', icon: 'fas fa-wind' }
+            ],
+            backend: [
+                { name: 'Node.js', icon: 'fab fa-node-js' },
+                { name: 'Python', icon: 'fab fa-python' },
+                { name: 'PHP', icon: 'fab fa-php' },
+                { name: 'Java', icon: 'fab fa-java' },
+                { name: 'Express.js', icon: 'fas fa-server' },
+                { name: 'Django', icon: 'fab fa-python' },
+                { name: 'Laravel', icon: 'fab fa-laravel' }
+            ],
+            mobile: [
+                { name: 'Flutter', icon: 'fas fa-mobile-alt' },
+                { name: 'React Native', icon: 'fab fa-react' },
+                { name: 'Android', icon: 'fab fa-android' },
+                { name: 'Kotlin', icon: 'fas fa-code' },
+                { name: 'Java', icon: 'fab fa-java' }
+            ],
+            devops: [
+                { name: 'MySQL', icon: 'fas fa-database' },
+                { name: 'MongoDB', icon: 'fas fa-database' },
+                { name: 'PostgreSQL', icon: 'fas fa-database' },
+                { name: 'Git', icon: 'fab fa-git-alt' },
+                { name: 'AWS', icon: 'fab fa-aws' },
+                { name: 'Docker', icon: 'fab fa-docker' },
+                { name: 'AI/ML', icon: 'fas fa-brain' }
+            ]
+        };
+
+        // ===== LOAD TECHNOLOGIES =====
+        function loadAllTechnologies() {
+            loadTechnologyCategory('frontendTech', technologies.frontend);
+            loadTechnologyCategory('backendTech', technologies.backend);
+            loadTechnologyCategory('mobileTech', technologies.mobile);
+            loadTechnologyCategory('devopsTech', technologies.devops);
+        }
+
+        function loadTechnologyCategory(containerId, techs) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = techs.map(tech => `
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="${tech.icon}"></i>
+                    </div>
+                    <h4>${tech.name}</h4>
+                </div>
+            `).join('');
+        }
+
+        // ===== COURSES DATA =====
+        const courses = [
+            {
+                id: 1,
+                name: 'Web Development Mastery',
+                price: 15000,
+                description: '🌐 Complete web development course covering HTML5, CSS3, JavaScript, React, Node.js, and MongoDB.',
+                duration: '8 Weeks',
+                level: 'Beginner to Intermediate',
+                features: ['Build responsive websites', 'Create full-stack web applications', 'Learn React', 'Master Node.js', 'Database integration', 'Deployment']
+            },
+            {
+                id: 2,
+                name: 'Android App Development',
+                price: 20000,
+                description: '📱 Master Android app development with Java/Kotlin, Firebase, APIs, and Google Play Store deployment.',
+                duration: '10 Weeks',
+                level: 'Intermediate to Advanced',
+                features: ['Build native Android apps', 'Learn Java/Kotlin', 'Firebase integration', 'REST API integration', 'UI/UX design', 'Play Store publishing']
+            },
+            {
+                id: 3,
+                name: 'Python & AI Programming',
+                price: 18000,
+                description: '🤖 Learn Python programming, data science, machine learning, and AI development from scratch.',
+                duration: '12 Weeks',
+                level: 'Beginner to Intermediate',
+                features: ['Python programming', 'Data analysis', 'Machine learning', 'AI model development', 'Natural Language Processing', 'Build AI chatbots']
+            },
+            {
+                id: 4,
+                name: 'WordPress Development',
+                price: 10000,
+                description: '🔧 Learn to create professional websites, e-commerce stores, and custom WordPress themes and plugins.',
+                duration: '6 Weeks',
+                level: 'Beginner',
+                features: ['WordPress installation', 'Theme development', 'Plugin development', 'E-commerce with WooCommerce', 'SEO optimization', 'Website security']
+            },
+            {
+                id: 5,
+                name: 'Flutter Cross-Platform Apps',
+                price: 22000,
+                description: '📱 Build beautiful, natively compiled applications for mobile, web, and desktop from a single codebase.',
+                duration: '10 Weeks',
+                level: 'Intermediate',
+                features: ['Dart programming', 'Flutter widgets', 'State management', 'API integration', 'Firebase backend', 'App publishing']
+            },
+            {
+                id: 6,
+                name: 'SEO & Digital Marketing',
+                price: 12000,
+                description: '🔍 Master SEO techniques, content marketing, social media marketing, and Google Analytics.',
+                duration: '4 Weeks',
+                level: 'Beginner',
+                features: ['Keyword research', 'On-page and off-page SEO', 'Content marketing', 'Social media marketing', 'Google Analytics', 'Local SEO']
+            }
+        ];
+
+        // ===== COURSE ICONS MAPPING =====
+        const courseIcons = {
+            1: 'fas fa-code',
+            2: 'fab fa-android',
+            3: 'fab fa-python',
+            4: 'fab fa-wordpress',
+            5: 'fas fa-mobile-alt',
+            6: 'fas fa-search'
+        };
+
+        // ===== LOAD COURSES =====
+        function loadAllCourses() {
+            const container = document.getElementById('coursesList');
+            if (!container) return;
+            
+            container.innerHTML = courses.map(course => `
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="${courseIcons[course.id] || 'fas fa-graduation-cap'}"></i>
+                        </div>
+                        <h3>${course.name}</h3>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-price">KES ${course.price.toLocaleString()}</div>
+                        <p class="course-description">${course.description}</p>
+                        
+                        <div class="course-duration">
+                            <span class="duration-badge">
+                                <i class="fas fa-clock"></i> ${course.duration}
+                            </span>
+                            <span class="duration-badge">
+                                <i class="fas fa-chart-line"></i> ${course.level}
+                            </span>
+                        </div>
+                        
+                        <ul class="course-features">
+                            ${course.features.slice(0, 3).map(feature => `<li><i class="fas fa-check-circle"></i> ${feature}</li>`).join('')}
+                        </ul>
+                        
+                        <button class="btn btn-enroll" onclick="openCourseEnrollment(${course.id})" style="width: 100%;">
+                            <i class="fas fa-graduation-cap"></i> Enroll Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== BOOKING FUNCTIONS =====
+        function openBookingModal(serviceId) {
+            let service = null;
+            for (const category in allServices) {
+                service = allServices[category].find(s => s.id === serviceId);
+                if (service) break;
+            }
+            
+            if (!service) {
+                showNotification('Service not found', 'error');
+                return;
+            }
+            
+            selectedService = service;
+            
+            const modalServiceName = document.getElementById('modalServiceName');
+            if (modalServiceName) modalServiceName.textContent = service.name;
+            
+            const summary = document.getElementById('bookingSummary');
+            if (summary) {
+                const isGovernmentService = service.serviceClass && (
+                    service.serviceClass.includes('kuccps') || 
+                    service.serviceClass.includes('kra') || 
+                    service.serviceClass.includes('helb') || 
+                    service.serviceClass.includes('nhif') || 
+                    service.serviceClass.includes('nssf') || 
+                    service.serviceClass.includes('government')
+                );
+                
+                const deposit = isGovernmentService || service.custom ? 'To be determined (Consultation Required)' : `KES ${Math.round(service.price * 0.5).toLocaleString()} (50%)`;
+                const priceDisplay = isGovernmentService || service.custom ? '📝 Consultation Based (Price determined after requirements analysis)' : `KES ${service.price.toLocaleString()}${service.monthly ? '/month' : ''}`;
+                
+                summary.innerHTML = `
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">📋 Service Details</h4>
+                    <p><i class="fas fa-tag form-icon"></i><strong>Service:</strong> ${service.name}</p>
+                    <p><i class="fas fa-money-bill-wave form-icon"></i><strong>Pricing:</strong> ${priceDisplay}</p>
+                    <p><i class="fas fa-hand-holding-usd form-icon"></i><strong>Deposit Required:</strong> ${deposit}</p>
+                    ${isGovernmentService || service.custom ? '<p><em>🚀 Contact me for a free consultation to discuss your requirements and get a custom quote.</em></p>' : ''}
+                `;
+            }
+            
+            const bookingModal = document.getElementById('bookingModal');
+            if (bookingModal) bookingModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const bookingModal = document.getElementById('bookingModal');
+            if (bookingModal) bookingModal.style.display = 'none';
+            selectedService = null;
+            
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) bookingForm.reset();
+        }
+
+        // ===== SUBMIT BOOKING FUNCTION =====
+        function submitBooking(event) {
+            event.preventDefault();
+            logDebug('submitBooking function called');
+            
+            if (!selectedService) {
+                showNotification('No service selected', 'error');
+                return;
+            }
+            
+            const clientName = document.getElementById('clientName').value;
+            const clientEmail = document.getElementById('clientEmail').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            const projectDetails = document.getElementById('projectDetails').value;
+            const timeline = document.getElementById('timeline').value;
+            
+            if (!clientName || !clientEmail || !clientPhone) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Validate email in booking form
+            const emailValidation = validateEmail(clientEmail);
+            if (!emailValidation.valid) {
+                showNotification(emailValidation.message, 'error');
+                return;
+            }
+            
+            const bookingId = 'BK-' + Date.now().toString().slice(-6);
+            const bookingDate = new Date().toLocaleDateString();
+            const bookingTime = new Date().toLocaleTimeString();
+            
+            const bookingData = {
+                id: bookingId,
+                service: selectedService.name,
+                serviceId: selectedService.id,
+                price: selectedService.price || 0,
+                clientName: clientName,
+                clientEmail: clientEmail,
+                clientPhone: clientPhone,
+                projectDetails: projectDetails,
+                timeline: timeline,
+                status: 'pending',
+                date: bookingDate,
+                time: bookingTime,
+                payments: [],
+                paidAmount: 0,
+                balance: selectedService.price || 0
+            };
+            
+            logDebug('Booking data prepared:', bookingData);
+            
+            bookings.push(bookingData);
+            saveBookings();
+            
+            closeModal();
+            
+            // Show success message to client
+            showNotification(`✅ Booking Successful!\n\n📋 Booking ID: ${bookingId}\n📅 Date: ${bookingDate}\n⏰ Time: ${bookingTime}\n\n📧 Check your email for booking confirmation.`);
+            
+            showSection('dashboard');
+        }
+
+        // ===== COURSE ENROLLMENT FUNCTIONS =====
+        function openCourseEnrollment(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) {
+                showNotification('Course not found', 'error');
+                return;
+            }
+            
+            selectedCourse = course;
+            
+            const courseModalName = document.getElementById('courseModalName');
+            const courseModalPrice = document.getElementById('courseModalPrice');
+            const courseModalDuration = document.getElementById('courseModalDuration');
+            
+            if (courseModalName) courseModalName.textContent = course.name;
+            if (courseModalPrice) courseModalPrice.textContent = `KES ${course.price.toLocaleString()}`;
+            if (courseModalDuration) courseModalDuration.textContent = `⏰ Duration: ${course.duration}`;
+            
+            const enrollmentForm = document.getElementById('enrollmentForm');
+            if (enrollmentForm) enrollmentForm.reset();
+            
+            const courseModal = document.getElementById('courseModal');
+            if (courseModal) courseModal.style.display = 'flex';
+        }
+
+        function closeCourseModal() {
+            const courseModal = document.getElementById('courseModal');
+            if (courseModal) courseModal.style.display = 'none';
+            selectedCourse = null;
+        }
+
+        function submitEnrollment(event) {
+            event.preventDefault();
+            logDebug('submitEnrollment function called');
+            
+            if (!selectedCourse) {
+                showNotification('No course selected', 'error');
+                return;
+            }
+            
+            const studentName = document.getElementById('studentName').value;
+            const studentEmail = document.getElementById('studentEmail').value;
+            const studentPhone = document.getElementById('studentPhone').value;
+            const studentExperience = document.getElementById('studentExperience').value;
+            const preferredSchedule = document.getElementById('preferredSchedule').value;
+            const learningGoals = document.getElementById('learningGoals').value;
+            
+            if (!studentName || !studentEmail || !studentPhone) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Validate email in enrollment form
+            const emailValidation = validateEmail(studentEmail);
+            if (!emailValidation.valid) {
+                showNotification(emailValidation.message, 'error');
+                return;
+            }
+            
+            const enrollmentId = 'ENR-' + Date.now().toString().slice(-6);
+            const enrollmentDate = new Date().toLocaleDateString();
+            const enrollmentTime = new Date().toLocaleTimeString();
+            
+            const enrollmentData = {
+                enrollmentId: enrollmentId,
+                courseId: selectedCourse.id,
+                courseName: selectedCourse.name,
+                coursePrice: selectedCourse.price,
+                courseDuration: selectedCourse.duration,
+                studentName: studentName,
+                studentEmail: studentEmail,
+                studentPhone: studentPhone,
+                studentExperience: studentExperience,
+                preferredSchedule: preferredSchedule,
+                learningGoals: learningGoals,
+                enrollmentDate: enrollmentDate,
+                enrollmentTime: enrollmentTime
+            };
+            
+            logDebug('Enrollment data prepared:', enrollmentData);
+            
+            showNotification(`✅ Enrollment Successful!\n\n🎓 Enrollment ID: ${enrollmentId}\n📚 Course: ${selectedCourse.name}\n💰 Price: KES ${selectedCourse.price.toLocaleString()}\n📅 Duration: ${selectedCourse.duration}\n\n📧 Check your email for enrollment confirmation.`);
+            
+            closeCourseModal();
+        }
+
+        // ===== DASHBOARD FUNCTIONS =====
+        function loadDashboard() {
+            if (!currentUser) return;
+            
+            const userBookings = bookings.filter(b => b.clientEmail === currentUser.email);
+            
+            const totalBookings = userBookings.length;
+            const totalPaid = userBookings.reduce((sum, booking) => sum + booking.paidAmount, 0);
+            const totalDue = userBookings.reduce((sum, booking) => sum + booking.balance, 0);
+            const completedBookings = userBookings.filter(b => b.status === 'completed').length;
+            
+            const totalBookingsEl = document.getElementById('totalBookings');
+            const totalPaidEl = document.getElementById('totalPaid');
+            const totalDueEl = document.getElementById('totalDue');
+            const completedBookingsEl = document.getElementById('completedBookings');
+            
+            if (totalBookingsEl) totalBookingsEl.textContent = totalBookings;
+            if (totalPaidEl) totalPaidEl.textContent = `KES ${totalPaid.toLocaleString()}`;
+            if (totalDueEl) totalDueEl.textContent = `KES ${totalDue.toLocaleString()}`;
+            if (completedBookingsEl) completedBookingsEl.textContent = completedBookings;
+            
+            const totalAmount = totalPaid + totalDue;
+            const paymentPercentage = totalAmount > 0 ? Math.round((totalPaid / totalAmount) * 100) : 0;
+            
+            const paymentPercentageEl = document.getElementById('paymentPercentage');
+            const paymentProgressBarEl = document.getElementById('paymentProgressBar');
+            
+            if (paymentPercentageEl) paymentPercentageEl.textContent = `${paymentPercentage}%`;
+            if (paymentProgressBarEl) paymentProgressBarEl.style.width = `${paymentPercentage}%`;
+            
+            const noBookings = document.getElementById('noBookings');
+            if (noBookings) {
+                noBookings.style.display = totalBookings === 0 ? 'block' : 'none';
+            }
+            
+            if (totalBookings > 0) {
+                loadBookingsTab('all', userBookings);
+                loadBookingsTab('pending', userBookings.filter(b => b.status === 'pending'));
+                loadBookingsTab('in-progress', userBookings.filter(b => b.status === 'in-progress'));
+                loadBookingsTab('completed', userBookings.filter(b => b.status === 'completed'));
+            }
+        }
+
+        function loadBookingsTab(tabId, bookingsList) {
+            const container = document.getElementById(tabId === 'all' ? 'allBookings' : 
+                                     tabId === 'pending' ? 'pendingBookings' :
+                                     tabId === 'in-progress' ? 'inProgressBookings' : 'completedBookings');
+            
+            if (!container) return;
+            
+            if (bookingsList.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <p>No ${tabId.replace('-', ' ')} bookings found</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = bookingsList.map(booking => createBookingCard(booking)).join('');
+        }
+
+        function createBookingCard(booking) {
+            const statusClass = `status-${booking.status.replace(' ', '-')}`;
+            const paymentPercentage = booking.price > 0 ? Math.round((booking.paidAmount / booking.price) * 100) : 0;
+            
+            return `
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div>
+                            <h3 class="booking-title">${booking.service}</h3>
+                            <p style="color: var(--gray); font-size: 0.9rem;"><i class="fas fa-hashtag form-icon"></i> ${booking.id} • <i class="fas fa-calendar form-icon"></i> ${booking.date}</p>
+                        </div>
+                        <span class="booking-status ${statusClass}">${booking.status.toUpperCase()}</span>
+                    </div>
+                    
+                    <p style="margin-bottom: 15px; color: var(--gray);">${booking.projectDetails.substring(0, 100)}...</p>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span><i class="fas fa-chart-line form-icon"></i> Payment Progress</span>
+                            <span>${paymentPercentage}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${paymentPercentage}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <div class="payment-item">
+                            <div class="payment-label">Total Price</div>
+                            <div class="payment-value">${booking.price === 0 ? '📝 Consultation Based' : `KES ${booking.price.toLocaleString()}`}</div>
+                        </div>
+                        <div class="payment-item">
+                            <div class="payment-label">Paid</div>
+                            <div class="payment-value paid"><i class="fas fa-check-circle form-icon"></i> KES ${booking.paidAmount.toLocaleString()}</div>
+                        </div>
+                        <div class="payment-item">
+                            <div class="payment-label">Balance</div>
+                            <div class="payment-value due">${booking.price === 0 ? 'To be determined' : `KES ${booking.balance.toLocaleString()}`}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase().includes(tabId)) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            const tabContent = document.getElementById(`${tabId}Tab`);
+            if (tabContent) {
+                tabContent.classList.add('active');
+            }
+        }
+
+        // ===== CONTACT FUNCTIONS =====
+        function sendContactMessage(event) {
+            event.preventDefault();
+            logDebug('sendContactMessage function called');
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            if (!name || !email || !subject || !message) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Validate email in contact form
+            const emailValidation = validateEmail(email);
+            if (!emailValidation.valid) {
+                showNotification(emailValidation.message, 'error');
+                return;
+            }
+            
+            // Clear form
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+            
+            showNotification('✅ Thank you for your message! I will respond within 24 hours.');
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function saveBookings() {
+            localStorage.setItem('nicklancerBookings', JSON.stringify(bookings));
+            logDebug('Bookings saved to localStorage');
+        }
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            logDebug('🚀 Initializing Nicklancer Portfolio...');
+            
+            // Initialize mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    const navMenu = document.getElementById('navMenu');
+                    if (navMenu) {
+                        navMenu.classList.toggle('show');
+                    }
+                });
+            }
+            
+            // Initialize login button
+            const loginBtn = document.getElementById('loginBtn');
+            if (loginBtn) {
+                loginBtn.addEventListener('click', openLoginModal);
+            }
+            
+            // Initialize logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', handleLogout);
+            }
+            
+            // Load all data
+            loadAllServices();
+            loadAllTechnologies();
+            loadAllCourses();
+            
+            // Check auth status
+            checkAuthStatus();
+            
+            // Check for sample bookings
+            if (bookings.length === 0) {
+                logDebug('Creating sample bookings...');
+                bookings = getSampleBookings();
+                saveBookings();
+            }
+            
+            // Add real-time email validation
+            ['loginEmail', 'signupEmail', 'contactEmail', 'clientEmail', 'studentEmail'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.addEventListener('blur', function() {
+                        const email = this.value.trim();
+                        if (email) {
+                            const emailValidation = validateEmail(email);
+                            const errorDiv = document.getElementById(fieldId + 'Error');
+                            
+                            if (!emailValidation.valid) {
+                                this.style.borderColor = 'var(--danger)';
+                                if (errorDiv) {
+                                    errorDiv.textContent = emailValidation.message;
+                                    errorDiv.style.display = 'block';
+                                }
+                            } else {
+                                this.style.borderColor = 'var(--success)';
+                                if (errorDiv) errorDiv.style.display = 'none';
+                            }
+                        }
+                    });
+                }
+            });
+            
+            logDebug('✅ Initialization complete');
+        });
+
+        function getSampleBookings() {
+            return [
+                {
+                    id: 'BK-001',
+                    service: 'KUCCPS Applications',
+                    serviceId: 15,
+                    price: 0,
+                    clientName: 'John Doe',
+                    clientEmail: 'client@example.com',
+                    clientPhone: '+254712345678',
+                    projectDetails: '🎓 Need assistance with university placement application through KUCCPS',
+                    timeline: '1-2 weeks',
+                    status: 'pending',
+                    date: '2023-12-01',
+                    time: '10:30 AM',
+                    payments: [],
+                    paidAmount: 0,
+                    balance: 0
+                },
+                {
+                    id: 'BK-002',
+                    service: 'KRA Services',
+                    serviceId: 16,
+                    price: 0,
+                    clientName: 'Jane Smith',
+                    clientEmail: 'client@example.com',
+                    clientPhone: '+254723456789',
+                    projectDetails: '💰 Tax returns filing and PIN application assistance',
+                    timeline: 'ASAP',
+                    status: 'in-progress',
+                    date: '2023-11-20',
+                    time: '2:15 PM',
+                    payments: [],
+                    paidAmount: 0,
+                    balance: 0
+                },
+                {
+                    id: 'BK-003',
+                    service: 'HELB Services',
+                    serviceId: 17,
+                    price: 0,
+                    clientName: 'Robert Johnson',
+                    clientEmail: 'client@example.com',
+                    clientPhone: '+254734567890',
+                    projectDetails: '🎓 Student loan application and management assistance',
+                    timeline: '1 month',
+                    status: 'completed',
+                    date: '2023-10-15',
+                    time: '9:45 AM',
+                    payments: [],
+                    paidAmount: 0,
+                    balance: 0
+                }
+            ];
+        }
+    </script>
+</body>
+</html>
